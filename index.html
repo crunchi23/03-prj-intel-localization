@@ -1,148 +1,250 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intel: Sustainability Through the Ages</title>
+
+  <!-- Bootstrap LTR stylesheet (swapped to RTL by JS when toggled) -->
+  <link
+    id="bsStylesheet"
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  />
+
+  <!-- Bootstrap Icons font -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- Our stylesheet — loaded after Bootstrap so our rules take priority -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Header / Hero Section -->
+  <!-- RTL toggle — floats over the page via position:fixed in style.css -->
+  <button id="rtl-toggle" onclick="toggleRTL()" aria-label="Toggle RTL layout">
+    <i class="bi bi-translate"></i> عربي / RTL
+  </button>
+
+  <!-- ── Header ───────────────────────────────────────────────────────────── -->
   <header>
     <div>
-      <!-- Ask Copilot to teach you about `.svg`. 🙂 You'll need to resize the logo with CSS. -->
       <img src="img/intel-header-logo.svg" alt="Intel Logo" />
-      <!-- Main Heading -->
-      <h1>
-        Sustainability Through the Ages
-      </h1>
-
-      <!-- Subheading / Description -->
+      <h1>Sustainability Through the Ages</h1>
       <p>
         Explore Intel's journey through time, discovering how our commitment
-        to innovation has shaped a more sustainable future for technology 
+        to innovation has shaped a more sustainable future for technology
         and our planet.
       </p>
     </div>
   </header>
 
-  <!-- Timeline Cards Section -->
+  <!-- ── Timeline (flexbox — unchanged) ──────────────────────────────────── -->
   <section>
-
-    <!-- Card 1: 1968 -->
-    <div class="timeline-card image-card card-1">
+    <div class="timeline-card image-card card-1" aria-label="1968: The Intel headquarters building at founding">
       <h2>1968</h2>
       <h3>Intel Founded</h3>
-      <!-- Add image -->
-      <p>
-        Robert Noyce and Gordon Moore rename the newly formed company 
-        NM Electronics to Intel Corporation, laying the foundation for 
-        decades of technological innovation.
-      </p>
+      <p>Robert Noyce and Gordon Moore rename the newly formed company NM Electronics to Intel Corporation, laying the foundation for decades of technological innovation.</p>
     </div>
-
-    <!-- Card 2: 1971 -->
-    <div class="timeline-card image-card card-2">
+    <div class="timeline-card image-card card-2" aria-label="1971: Microprocessor image 1">
       <h2>1971</h2>
       <h3>First Microprocessor</h3>
-      <!-- Add image -->
-      <p>
-        Intel debuts the 4004, the world's first commercial microprocessor, 
-        igniting the microprocessor revolution and propelling the future 
-        of computing devices.
-      </p>
+      <p>Intel debuts the 4004, the world's first commercial microprocessor, igniting the microprocessor revolution and propelling the future of computing devices.</p>
     </div>
-
-    <!-- Card 3: 1978 -->
-    <div class="timeline-card image-card card-3">
+    <div class="timeline-card image-card card-3"  aria-label="1978: Microprocessor image 2">
       <h2>1978</h2>
       <h3>8086 Processor</h3>
-      <!-- Add image -->
-      <p>
-        Launch of the 8086 processor, establishing the x86 architecture 
-        that drives countless PCs and servers in the modern era.
-      </p>
+      <p>Launch of the 8086 processor, establishing the x86 architecture that drives countless PCs and servers in the modern era.</p>
     </div>
-
-    <!-- Card 4: 1985 -->
-    <div class="timeline-card image-card card-4">
+    <div class="timeline-card image-card card-4"  aria-label="1985: Microprocessor image 3">
       <h2>1985</h2>
       <h3>386 Processor</h3>
-      <!-- Add image -->
-      <p>
-        Intel introduces the 386 processor with 32-bit architecture, 
-        ushering in a new era of performance and multitasking for 
-        personal computers.
-      </p>
+      <p>Intel introduces the 386 processor with 32-bit architecture, ushering in a new era of performance and multitasking for personal computers.</p>
     </div>
-
-    <!-- Card 5: 2006 -->
-    <div class="timeline-card image-card card-5">
+    <div class="timeline-card image-card card-5" aria-label="2006: Power plant spewing pollution">
       <h2>2006</h2>
       <h3>Peak GHG Emissions</h3>
-      <!-- Add image -->
-      <p>
-        This year marks Intel's highest annual greenhouse gas emissions 
-        for operations. Over subsequent years, Intel invests heavily in 
-        chemical abatement, renewable energy, and energy-efficient 
-        manufacturing to reverse this trend.
-      </p>
+      <p>This year marks Intel's highest annual greenhouse gas emissions for operations. Over subsequent years, Intel invests heavily in chemical abatement, renewable energy, and energy-efficient manufacturing to reverse this trend.</p>
     </div>
-
-    <!-- Card 6: 2020 -->
-    <div class="timeline-card image-card card-6">
+    <div class="timeline-card image-card card-6"  aria-label="2020: CO2 emmissions down">
       <h2>2020</h2>
       <h3>RISE Strategy</h3>
-      <!-- Add image -->
-      <p>
-        Intel launches its RISE (Responsible, Inclusive, Sustainable, 
-        Enabling) strategy and 2030 goals, aiming to drive industry-wide 
-        progress on climate action, water stewardship, and waste reduction.
-      </p>
+      <p>Intel launches its RISE (Responsible, Inclusive, Sustainable, Enabling) strategy and 2030 goals, aiming to drive industry-wide progress on climate action, water stewardship, and waste reduction.</p>
     </div>
-
-    <!-- Card 7: 2022 -->
-    <div class="timeline-card image-card card-7">
+    <div class="timeline-card image-card card-7"  aria-label="2022: Intel Logo outside building">
       <h2>2022</h2>
       <h3>Net-Zero By 2040</h3>
-      <!-- Add image -->
-      <p>
-        Intel announces its commitment to achieve net-zero greenhouse 
-        gas emissions (Scope 1 and 2) across its global operations 
-        by 2040, building on years of environmental initiatives.
-      </p>
+      <p>Intel announces its commitment to achieve net-zero greenhouse gas emissions (Scope 1 and 2) across its global operations by 2040, building on years of environmental initiatives.</p>
     </div>
-
-    <!-- Card 8: 2023 -->
-    <div class="timeline-card image-card card-8">
+    <div class="timeline-card image-card card-8"  aria-label="2023: Field of windmills">
       <h2>2023</h2>
       <h3>Renewable Electricity</h3>
-      <!-- Add image -->
-      <p>
-        The company achieves 99% renewable electricity usage worldwide, 
-        helping to drastically lower carbon emissions and driving progress 
-        toward Intel's long-term sustainability goals.
-      </p>
+      <p>The company achieves 99% renewable electricity usage worldwide, helping to drastically lower carbon emissions and driving progress toward Intel's long-term sustainability goals.</p>
     </div>
-
-    <!-- Card 9: 2024 -->
-    <div class="timeline-card image-card card-9">
+    <div class="timeline-card image-card card-9"  aria-label="2024: Field of solar panels">
       <h2>2024</h2>
       <h3>Sustainability Summit</h3>
-      <!-- Add image -->
-      <p>
-        Intel hosts its first Sustainability Summit, uniting suppliers, 
-        government officials, and industry leaders to collaborate on 
-        next-generation sustainable semiconductor manufacturing.
-      </p>
+      <p>Intel hosts its first Sustainability Summit, uniting suppliers, government officials, and industry leaders to collaborate on next-generation sustainable semiconductor manufacturing.</p>
     </div>
   </section>
-  <p>Scroll to view timeline | Hover over cards to learn more!</p>
+  <p class="hint-bar">Scroll to view timeline | Hover over cards to learn more!</p>
 
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2026 Intel Corporation. All rights reserved. Committed to sustainability and innovation.</p>
+  <!-- ── Three-Column Pillars ─────────────────────────────────────────────── -->
+  <div class="pillars-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-heading">Our Sustainability Pillars</h2>
+        <p class="section-subheading">Three core commitments driving Intel's responsible innovation</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="pillar-card">
+            <i class="bi bi-wind pillar-icon"></i>
+            <h3>Climate Action</h3>
+            <p>From peak emissions in 2006 to a net-zero commitment by 2040, Intel is reshaping how the semiconductor industry approaches carbon responsibility through renewable energy and efficient manufacturing.</p>
+            <a href="#" class="learn-more-link">Learn More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="pillar-card">
+            <i class="bi bi-droplet-half pillar-icon"></i>
+            <h3>Water Stewardship</h3>
+            <p>Semiconductor fabrication demands enormous amounts of ultra-pure water. Intel conserves, recycles, and restores water across all operations, targeting net positive water use in stressed regions by 2030.</p>
+            <a href="#" class="learn-more-link">Learn More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="pillar-card">
+            <i class="bi bi-recycle pillar-icon"></i>
+            <h3>Waste Reduction</h3>
+            <p>Intel drives a circular economy by reducing hazardous waste, upcycling manufacturing by-products, and partnering with suppliers to design packaging and products that minimise material impact.</p>
+            <a href="#" class="learn-more-link">Learn More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Newsletter ────────────────────────────────────────────────────────── -->
+  <div class="newsletter-section">
+    <div class="container">
+      <div class="row justify-content-center text-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <i class="bi bi-envelope-paper-fill newsletter-icon"></i>
+          <h2>Stay in the Loop</h2>
+          <p class="mb-4">
+            Get Intel's sustainability news, progress reports, and event invites
+            delivered straight to your inbox — no spam, unsubscribe anytime.
+          </p>
+          <div class="input-group mb-3">
+            <label for="email-input" class="visually-hidden">Email address</label>
+            <input
+              type="email"
+              id="email-input"
+              class="form-control newsletter-input"
+              placeholder="your@email.com"
+              aria-label="Email address"
+              required
+            />
+            <button class="btn newsletter-btn" type="button" aria-label="Subscribe to newsletter">
+              Subscribe <i class="bi bi-send-fill ms-1"></i>
+            </button>
+          </div>
+          <div class="form-check d-flex justify-content-center gap-2 mb-2">
+            <input class="form-check-input" type="checkbox" id="consent-check" required />
+            <label class="form-check-label consent-label" for="consent-check">
+              I agree to receive emails from Intel and have read the
+              <a href="#" class="consent-link">Privacy Policy</a>.
+            </label>
+          </div>
+          <p class="newsletter-form-note">
+            <i class="bi bi-shield-lock-fill me-1"></i>
+            Your data is never sold or shared with third parties.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ────────────────────────────────────────────────────────────── -->
+  <footer class="py-4">
+    <div class="container">
+      <div class="row g-4 text-center text-md-start mb-3">
+
+        <div class="col-12 col-md-4">
+          <h6 class="footer-col-heading"><i class="bi bi-building me-2"></i>Company</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#">About Intel</a></li>
+            <li><a href="#">Investor Relations</a></li>
+            <li><a href="#">Newsroom</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h6 class="footer-col-heading"><i class="bi bi-leaf me-2"></i>Sustainability</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#">RISE Strategy</a></li>
+            <li><a href="#">Environmental Reports</a></li>
+            <li><a href="#">Supply Chain</a></li>
+            <li><a href="#">Community Impact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h6 class="footer-col-heading"><i class="bi bi-shield-check me-2"></i>Legal &amp; Policies</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Code of Conduct</a></li>
+            <li><a href="#">Cookie Preferences</a></li>
+            <li><a href="#">Accessibility Statement</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <p class="footer-copy">&copy; 2026 Intel Corporation. All rights reserved.</p>
+        <div class="d-flex gap-3 footer-social">
+          <a href="#" aria-label="Intel on X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="Intel on LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="Intel on YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="Intel on GitHub"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+
+    </div>
   </footer>
+
+  <!-- Bootstrap JS (needed for interactive Bootstrap components) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function toggleRTL() {
+      const html  = document.documentElement;
+      const link  = document.getElementById('bsStylesheet');
+      const btn   = document.getElementById('rtl-toggle');
+      const isRTL = html.getAttribute('dir') === 'rtl';
+
+      if (isRTL) {
+        html.setAttribute('dir', 'ltr');
+        html.setAttribute('lang', 'en');
+        link.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css';
+        btn.innerHTML = '<i class="bi bi-translate"></i> عربي / RTL';
+      } else {
+        html.setAttribute('dir', 'rtl');
+        html.setAttribute('lang', 'ar');
+        link.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css';
+        btn.innerHTML = '<i class="bi bi-translate"></i> English / LTR';
+      }
+    }
+  </script>
+
 </body>
 </html>

@@ -1,34 +1,40 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
- 
-/* ===== Variables ===== */
+
+
 :root {
   --intel-dark: #0d2a61;
   --intel-blue: #0e6eb8;
-  --bg-soft: #f3f7fb;
-  --card-bg: #ffffff;
-  --muted: #6b7280;
+  --bg-soft:    #f3f7fb;
+  --card-bg:    #ffffff;
+  --muted:      #6b7280;
 }
- 
-/* ===== Base ===== */
+
+
+/
 body {
   margin: 0;
+  padding-bottom: 0;          /* removes the mysterious whitespace above footer */
   font-family: 'Poppins', sans-serif;
   line-height: 1.5;
   color: var(--intel-dark);
   background: linear-gradient(180deg, var(--bg-soft) 0%, #ffffff 100%);
 }
- 
+
 p {
   font-size: 1.125rem;
   margin: 1rem 0;
+  padding: 1rem;
 }
- 
-/* ===== Header / Hero ===== */
+
+
+/* =====================================================================
+   HEADER / HERO
+   ===================================================================== */
 header {
   background: linear-gradient(135deg, var(--intel-dark) 0%, var(--intel-blue) 100%);
   color: #fff;
 }
- 
+
 header > div {
   max-width: 1100px;
   margin: 0 auto;
@@ -39,12 +45,12 @@ header > div {
   gap: 0.6rem;
   text-align: center;
 }
- 
+
 header img {
   width: 140px;
   height: auto;
 }
- 
+
 @media (min-width: 800px) {
   header > div {
     flex-direction: row;
@@ -56,7 +62,7 @@ header img {
     margin-right: 1.25rem;
   }
 }
- 
+
 h1 {
   font-size: 2.25rem;
   margin: 0;
@@ -64,7 +70,7 @@ h1 {
   letter-spacing: -0.02em;
   line-height: 1.05;
 }
- 
+
 h1::after {
   content: "";
   display: block;
@@ -74,7 +80,7 @@ h1::after {
   margin: 0.6rem 0;
   border-radius: 3px;
 }
- 
+
 header > div p {
   margin: 0;
   color: rgba(255, 255, 255, 0.95);
@@ -82,8 +88,11 @@ header > div p {
   font-size: 1rem;
   font-weight: 400;
 }
- 
-/* ===== Timeline Section ===== */
+
+
+/* =====================================================================
+   TIMELINE SECTION
+   ===================================================================== */
 section {
   padding: 2rem 1rem 3.5rem 1rem;
   display: flex;
@@ -92,19 +101,12 @@ section {
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
 }
- 
-section::-webkit-scrollbar {
-  height: 10px;
-}
-section::-webkit-scrollbar-track {
-  background: transparent;
-}
-section::-webkit-scrollbar-thumb {
-  background: rgba(13, 42, 97, 0.12);
-  border-radius: 10px;
-}
- 
-/* ===== Timeline Cards ===== */
+
+section::-webkit-scrollbar        { height: 10px; }
+section::-webkit-scrollbar-track  { background: transparent; }
+section::-webkit-scrollbar-thumb  { background: rgba(13, 42, 97, 0.12); border-radius: 10px; }
+
+/* ── Timeline Cards ── */
 .timeline-card {
   flex: 0 0 240px;
   height: 220px;
@@ -116,16 +118,14 @@ section::-webkit-scrollbar-thumb {
   color: var(--intel-dark);
   box-shadow: 0 6px 18px rgba(13, 42, 97, 0.06);
   scroll-snap-align: center;
-  /* FIXED: removed overflow:hidden so the absolute overlay isn't clipped */
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
- 
+
 .timeline-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 30px rgba(13, 42, 97, 0.12);
 }
- 
-/* Text Titles */
+
 .timeline-card h2,
 .timeline-card h3 {
   margin: 0.2rem 0;
@@ -136,18 +136,17 @@ section::-webkit-scrollbar-thumb {
   z-index: 2;
   transition: opacity 200ms ease, transform 200ms ease;
   text-align: center;
+  font-weight: 400;
 }
- 
-/* Description Overlay — fills the card and centers text */
+
+/* Description overlay — fills card on hover */
 .timeline-card p {
-  /* FIXED: explicit small font size so text fits within the card */
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   margin: 0;
   padding: 1rem;
-  border-radius: 10px; /* match card radius so it looks flush */
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.97);
   position: absolute;
-  /* FIXED: inset matches the card bounds exactly */
   inset: 0;
   display: flex;
   align-items: center;
@@ -157,31 +156,28 @@ section::-webkit-scrollbar-thumb {
   transform: translateY(6px);
   transition: opacity 200ms ease, transform 200ms ease;
   pointer-events: none;
-  /* FIXED: high enough z-index to sit above the ::before image overlay */
   z-index: 4;
 }
- 
-/* Show description on hover and hide titles */
+
 .timeline-card:hover h2,
 .timeline-card:hover h3 {
   opacity: 0;
   transform: translateY(-6px);
 }
- 
+
 .timeline-card:hover p {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
 }
- 
-/* ===== Image Cards & Overlay ===== */
+
+/* ── Image Cards ── */
 .image-card {
   background-size: cover;
   background-position: center;
-  overflow: hidden; /* clip the background image to the card's border-radius */
+  overflow: hidden;
 }
- 
-/* FIXED: ::before sits at z-index 1 (below titles at z-index 2) */
+
 .image-card::before {
   content: "";
   position: absolute;
@@ -190,8 +186,7 @@ section::-webkit-scrollbar-thumb {
   border-radius: 10px;
   z-index: 1;
 }
- 
-/* Individual background images */
+
 .card-1 { background-image: url('img/1.jpg'); }
 .card-2 { background-image: url('img/2.jpg'); }
 .card-3 { background-image: url('img/3.jpg'); }
@@ -201,8 +196,7 @@ section::-webkit-scrollbar-thumb {
 .card-7 { background-image: url('img/7.png'); }
 .card-8 { background-image: url('img/8.jpg'); }
 .card-9 { background-image: url('img/9.jpg'); }
- 
-/* ===== Responsive ===== */
+
 @media (max-width: 799px) {
   section {
     flex-direction: column;
@@ -214,18 +208,226 @@ section::-webkit-scrollbar-thumb {
     min-width: auto;
   }
 }
- 
-/* ===== Footer ===== */
+
+.hint-bar {
+  background: var(--intel-dark);
+  color: #fff;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 0.6rem 1rem;
+  margin: 0;
+}
+
+
+/* =====================================================================
+   RTL TOGGLE BUTTON
+   position:fixed keeps it pinned in the corner regardless of scrolling.
+   z-index:1050 places it above Bootstrap's own sticky/fixed components.
+   ===================================================================== */
+#rtl-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1050;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #000000;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+#rtl-toggle:hover { background: rgba(255, 255, 255, 0.28); }
+
+
+/* =====================================================================
+   SHARED SECTION HEADINGS
+   ===================================================================== */
+.section-heading {
+  color: var(--intel-dark);
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+.section-subheading {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+
+/* =====================================================================
+   THREE-COLUMN PILLARS SECTION
+   ===================================================================== */
+.pillars-section {
+  background: var(--bg-soft);
+  padding: 4rem 1rem;
+}
+
+.pillar-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  height: 100%;
+  box-shadow: 0 6px 18px rgba(13, 42, 97, 0.07);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.pillar-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(13, 42, 97, 0.13);
+}
+
+.pillar-icon {
+  font-size: 2.5rem;
+  color: var(--intel-blue);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.pillar-card h3 {
+  color: var(--intel-dark);
+  font-weight: 700;
+  font-size: 1.0rem;
+  margin-bottom: 0.75rem;
+}
+
+
+.pillar-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.learn-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--intel-blue);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 180ms ease, gap 180ms ease;
+}
+.learn-more-link:hover {
+  border-bottom-color: var(--intel-blue);
+  gap: 0.6rem;
+}
+
+
+/* =====================================================================
+   NEWSLETTER SECTION
+   ===================================================================== */
+.newsletter-section {
+  background: linear-gradient(135deg, var(--intel-dark) 0%, var(--intel-blue) 100%);
+  padding: 4rem 1rem;
+  color: #fff;
+}
+
+.newsletter-section h2 { font-weight: 700; }
+
+/* Override the global `p` rule inside this section */
+.newsletter-section p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.newsletter-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+/* Input + button fused bar */
+.newsletter-input {
+  border-radius: 8px 0 0 8px !important;
+  border: none;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+}
+
+
+[dir="rtl"] .newsletter-input { border-radius: 0 8px 8px 0 !important; }
+[dir="rtl"] .newsletter-btn   { border-radius: 8px 0 0 8px !important; }
+
+.newsletter-btn {
+  border-radius: 0 8px 8px 0 !important;
+  background: #fff;
+  color: var(--intel-dark);
+  font-weight: 700;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease;
+}
+.newsletter-btn:hover {
+  background: #e2ecf8;
+  color: var(--intel-dark);
+}
+
+.newsletter-form-note {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 0.5rem;
+}
+
+.consent-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.consent-link {
+  color: #fff;
+  text-decoration: underline;
+}
+
+
+/* =====================================================================
+   FOOTER
+   margin-top:0 overrides the original `footer { margin-top: 2rem }`
+   which was causing the whitespace gap at the bottom of the page.
+   ===================================================================== */
 footer {
   background: linear-gradient(135deg, var(--intel-dark) 0%, var(--intel-blue) 100%);
   color: #fff;
-  text-align: center;
-  padding: 1.5rem 1rem;
-  margin-top: 2rem;
+  margin-top: 0;
 }
- 
-footer p {
+
+.footer-col-heading {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.footer-links {
+  line-height: 2;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 150ms ease;
+}
+footer a:hover { color: #fff; }
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.15);
+  margin: 1rem 0;
+}
+
+.footer-copy {
   margin: 0;
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  /* override global `p` padding */
+  padding: 0;
+}
+
+.footer-social {
+  font-size: 1.3rem;
 }
