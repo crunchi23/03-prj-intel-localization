@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+ 
+/* ===== Variables ===== */
+:root {
+  --intel-dark: #0d2a61;
+  --intel-blue: #0e6eb8;
+  --bg-soft: #f3f7fb;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+}
+ 
+/* ===== Base ===== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.5;
+  color: var(--intel-dark);
+  background: linear-gradient(180deg, var(--bg-soft) 0%, #ffffff 100%);
+}
+ 
+p {
+  font-size: 1.125rem;
+  margin: 1rem 0;
+}
+ 
+/* ===== Header / Hero ===== */
+header {
+  background: linear-gradient(135deg, var(--intel-dark) 0%, var(--intel-blue) 100%);
+  color: #fff;
+}
+ 
+header > div {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+ 
+header img {
+  width: 140px;
+  height: auto;
+}
+ 
+@media (min-width: 800px) {
+  header > div {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+  }
+  header img {
+    width: 120px;
+    margin-right: 1.25rem;
+  }
+}
+ 
+h1 {
+  font-size: 2.25rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+ 
+h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  margin: 0.6rem 0;
+  border-radius: 3px;
+}
+ 
+header > div p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 760px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+ 
+/* ===== Timeline Section ===== */
+section {
+  padding: 2rem 1rem 3.5rem 1rem;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+ 
+section::-webkit-scrollbar {
+  height: 10px;
+}
+section::-webkit-scrollbar-track {
+  background: transparent;
+}
+section::-webkit-scrollbar-thumb {
+  background: rgba(13, 42, 97, 0.12);
+  border-radius: 10px;
+}
+ 
+/* ===== Timeline Cards ===== */
+.timeline-card {
+  flex: 0 0 240px;
+  height: 220px;
+  position: relative;
+  border-radius: 10px;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: var(--card-bg);
+  color: var(--intel-dark);
+  box-shadow: 0 6px 18px rgba(13, 42, 97, 0.06);
+  scroll-snap-align: center;
+  /* FIXED: removed overflow:hidden so the absolute overlay isn't clipped */
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+ 
+.timeline-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(13, 42, 97, 0.12);
+}
+ 
+/* Text Titles */
+.timeline-card h2,
+.timeline-card h3 {
+  margin: 0.2rem 0;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.75);
+  position: relative;
+  z-index: 2;
+  transition: opacity 200ms ease, transform 200ms ease;
+  text-align: center;
+}
+ 
+/* Description Overlay — fills the card and centers text */
+.timeline-card p {
+  /* FIXED: explicit small font size so text fits within the card */
+  font-size: 0.85rem;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 10px; /* match card radius so it looks flush */
+  background: rgba(255, 255, 255, 0.97);
+  position: absolute;
+  /* FIXED: inset matches the card bounds exactly */
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+  /* FIXED: high enough z-index to sit above the ::before image overlay */
+  z-index: 4;
+}
+ 
+/* Show description on hover and hide titles */
+.timeline-card:hover h2,
+.timeline-card:hover h3 {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+ 
+.timeline-card:hover p {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+ 
+/* ===== Image Cards & Overlay ===== */
+.image-card {
+  background-size: cover;
+  background-position: center;
+  overflow: hidden; /* clip the background image to the card's border-radius */
+}
+ 
+/* FIXED: ::before sits at z-index 1 (below titles at z-index 2) */
+.image-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  z-index: 1;
+}
+ 
+/* Individual background images */
+.card-1 { background-image: url('img/1.jpg'); }
+.card-2 { background-image: url('img/2.jpg'); }
+.card-3 { background-image: url('img/3.jpg'); }
+.card-4 { background-image: url('img/4.jpg'); }
+.card-5 { background-image: url('img/5.jpg'); }
+.card-6 { background-image: url('img/6.png'); }
+.card-7 { background-image: url('img/7.png'); }
+.card-8 { background-image: url('img/8.jpg'); }
+.card-9 { background-image: url('img/9.jpg'); }
+ 
+/* ===== Responsive ===== */
+@media (max-width: 799px) {
+  section {
+    flex-direction: column;
+    overflow-x: visible;
+    gap: 1rem;
+  }
+  .timeline-card {
+    flex: 1 1 auto;
+    min-width: auto;
+  }
+}
+ 
+/* ===== Footer ===== */
+footer {
+  background: linear-gradient(135deg, var(--intel-dark) 0%, var(--intel-blue) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: 2rem;
+}
+ 
+footer p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.95);
+}
